@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace API;
 
@@ -56,7 +55,10 @@ public static class DependencyInjection
         });
 
         services.Configure<EmailConfiguration>(configuration.GetSection("EmailConfiguration"));
-      
+        services.Configure<AdminConfiguration>(configuration.GetSection("Seed:Admin"));
+
+        services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<IAuthService, AuthService>();
 
         services.AddDataProtection();
 
