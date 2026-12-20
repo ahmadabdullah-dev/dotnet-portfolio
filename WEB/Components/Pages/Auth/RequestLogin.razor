@@ -1,0 +1,33 @@
+﻿@page "/request-login"
+@rendermode InteractiveServer
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3>Request Login</h3>
+
+<input @bind="email" placeholder="Email" />
+<input @bind="password" type="password" placeholder="Password" />
+<button @onclick="HandleRequestLogin">Request Login</button>
+
+<p>@message</p>
+
+@code {
+    private string email = "";
+    private string password = "";
+    private string message = "";
+
+    private async Task HandleRequestLogin()
+    {
+        var dto = new RequestLoginDTO(email, password);
+        var response = await Http.PostAsJsonAsync("api/auth/request-login", dto);
+
+        if (response.IsSuccessStatusCode)
+        {
+            Nav.NavigateTo($"/login?email={Uri.EscapeDataString(email)}");
+        }
+        else
+        {
+            message = "Failed: " + await response.Content.ReadAsStringAsync();
+        }
+    }
+}

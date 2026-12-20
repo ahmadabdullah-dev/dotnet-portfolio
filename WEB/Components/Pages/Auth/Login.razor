@@ -1,0 +1,45 @@
+﻿@page "/login"
+@rendermode InteractiveServer
+@inject HttpClient Http
+@inject NavigationManager Nav
+
+<h3>Enter Code</h3>
+
+<input @bind="email" placeholder="Email" />
+<input @bind="code" placeholder="Code" />
+<label>
+    <input type="checkbox" @bind="isPersistence" /> Remember me
+</label>
+<button @onclick="HandleLogin">Login</button>
+
+<p>@message</p>
+
+@code {
+    [SupplyParameterFromQuery]
+    public string? Email { get; set; }
+
+    private string email = "";
+    private string code = "";
+    private bool isPersistence;
+    private string message = "";
+
+    protected override void OnInitialized()
+    {
+        email = Email ?? "";
+    }
+
+    private async Task HandleLogin()
+    {
+        var dto = new LoginDTO(email, code, isPersistence);
+        var response = await Http.PostAsJsonAsync("api/auth/login", dto);
+
+        if (response.IsSuccessStatusCode)
+        {
+            Nav.NavigateTo("/welcome"); 
+        }
+        else
+        {
+            message = "Failed: " + await response.Content.ReadAsStringAsync();
+        }
+    }
+}
