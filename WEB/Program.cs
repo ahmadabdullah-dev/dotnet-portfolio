@@ -1,3 +1,4 @@
+using MudBlazor.Services;
 using WEB.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,7 @@ builder.Services.AddScoped(sp => new HttpClient
 {
     BaseAddress = new Uri(apiBaseUrl)
 });
+builder.Services.AddMudServices();
 
 var app = builder.Build();
 
