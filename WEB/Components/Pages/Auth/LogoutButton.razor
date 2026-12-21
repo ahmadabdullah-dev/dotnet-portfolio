@@ -1,0 +1,52 @@
+﻿@inject HttpClient Http
+@inject NavigationManager Nav
+@inject ISnackbar Snackbar
+@inject ApiAuthenticationStateProvider AuthStateProvider
+
+<AuthorizeView>
+    <Authorized>
+        <MudButton Color="Color.Error"
+                   Variant="Variant.Filled"
+                   Disabled="loading"
+                   OnClick="HandleLogout">
+            Logout
+        </MudButton>
+    </Authorized>
+</AuthorizeView>
+
+@code {
+    private bool loading;
+
+    private async Task HandleLogout()
+    {
+        loading = true;
+
+        try
+        {
+            var response = await Http.PostAsync("api/auth/logout", null);
+
+            if (response.IsSuccessStatusCode)
+            {
+                AuthStateProvider.NotifyUserLoggedOut();
+                Snackbar.Add("Logged out", Severity.Success);
+                Nav.NavigateTo("/request-login");
+            }
+            else
+            {
+                var body = await response.Content.ReadAsStringAsync();
+                var detail = string.IsNullOrWhiteSpace(body) ? "No response body" : body;
+                Snackbar.Add(
+                    $"Logout failed ({(int)response.StatusCode} {response.ReasonPhrase}): {detail}",
+                    Severity.Error);
+            }
+        }
+        catch (HttpRequestException ex)
+        {
+            Snackbar.Add($"Could not reach the server: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}
