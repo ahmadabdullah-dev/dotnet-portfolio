@@ -21,6 +21,7 @@ app.UseCors("AllowWeb");
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
