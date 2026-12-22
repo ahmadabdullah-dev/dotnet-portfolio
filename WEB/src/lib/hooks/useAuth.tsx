@@ -26,3 +26,17 @@ export const useLogin = () => {
     },
   });
 };
+export const useLogout = () => {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation({
+    mutationFn: async () => {
+      await agent.post("/Auth/logout");
+    },
+    onSuccess: async () => {
+      queryClient.removeQueries({ queryKey: ["currentUser"] });
+      navigate("/");
+    },
+  });
+};
