@@ -5,3 +5,4 @@ global using API.Dtos;
 global using API.Common.Configurations;
 global using API.Infrastructure;
 global using API;
+global using API.Entities;
