@@ -6,3 +6,5 @@ global using API.Common.Configurations;
 global using API.Infrastructure;
 global using API;
 global using API.Entities;
+global using API.Infrastructure.Repositories.Interfaces;
+global using API.Infrastructure.Repositories;

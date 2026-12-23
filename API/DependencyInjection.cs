@@ -77,10 +77,12 @@ public static class DependencyInjection
 
         services.Configure<EmailConfiguration>(configuration.GetSection("EmailConfiguration"));
         services.Configure<AdminConfiguration>(configuration.GetSection("Seed:Admin"));
+        services.Configure<ReceiverConfiguration>(configuration.GetSection("ReceiverConfiguration"));
 
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<IAuthService, AuthService>();
-
+        services.AddScoped<IContactService, ContactService>();
+        services.AddScoped<IContactRepository, ContactRepository>();
         services.AddDataProtection();
 
         return services;
