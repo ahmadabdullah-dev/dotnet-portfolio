@@ -6,6 +6,8 @@ import RequestLoginForm from "../../features/auth/RequestLoginForm";
 import CreateContact from "../../features/contact/CreateContact";
 import LandingPage from "../landing/LandingPage";
 import AdminDashboard from "../../features/admin/AdminDashboard";
+import RequireAdminRole from "./RequireAdminRole";
+import RequireAuth from "./RequireAuth";
 
 
 export const routes = createBrowserRouter([
@@ -17,7 +19,18 @@ export const routes = createBrowserRouter([
       { index: true, element: <LandingPage /> },
       { path: "login", element: <RequestLoginForm /> },
       { path: "contact", element: <CreateContact /> },
-      {path: "admin", element: <AdminDashboard/>},
+      { path: "admin", element: <AdminDashboard /> },
+      {
+        element: <RequireAuth />,
+        children: [
+          {
+            element: <RequireAdminRole />,
+            children: [
+              { path: "admin", element: <AdminDashboard /> },
+            ],
+          },
+        ],
+      },
       { path: "*", element: <NotFound /> },
     ],
   },
