@@ -1,4 +1,4 @@
-# dotnet-portfolio
+# Portfolio
 
  ## Apply Database Migrations
 
