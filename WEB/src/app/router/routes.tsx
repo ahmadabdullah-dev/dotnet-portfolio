@@ -5,6 +5,7 @@ import ErrorPage from "../../features/errors/ErrorPage";
 import RequestLoginForm from "../../features/auth/RequestLoginForm";
 import CreateContact from "../../features/contact/CreateContact";
 import LandingPage from "../landing/LandingPage";
+import AdminDashboard from "../../features/admin/AdminDashboard";
 
 
 export const routes = createBrowserRouter([
@@ -16,7 +17,7 @@ export const routes = createBrowserRouter([
       { index: true, element: <LandingPage /> },
       { path: "login", element: <RequestLoginForm /> },
       { path: "contact", element: <CreateContact /> },
-
+      {path: "admin", element: <AdminDashboard/>},
       { path: "*", element: <NotFound /> },
     ],
   },
