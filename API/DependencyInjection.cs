@@ -83,6 +83,9 @@ public static class DependencyInjection
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IContactService, ContactService>();
         services.AddScoped<IContactRepository, ContactRepository>();
+        services.AddScoped<ISystemRepository, SystemRepository>();
+        services.AddScoped<ISystemService, SystemService>();
+
         services.AddDataProtection();
 
         return services;
