@@ -2,6 +2,7 @@ import { Box, Container, Stack, Typography } from "@mui/material";
 import Contacts from "../contact/Contacts";
 import IsDbConnected from "../system/IsDbConnected";
 import LogoutButton from "../auth/LogoutButton";
+import AddBlogForm from "../blogs/AddBlogForm";
 
 export default function AdminDashboard() {
   return (
@@ -19,13 +20,13 @@ export default function AdminDashboard() {
           <Typography variant="h4" sx={{ fontWeight: 700 }}>
             Admin dashboard
           </Typography>
-          <IsDbConnected/>
-          <LogoutButton/>
+          <IsDbConnected />
+          <LogoutButton />
         </Stack>
+        <AddBlogForm />
       </Container>
 
       <Contacts />
-  
     </Box>
   );
 }

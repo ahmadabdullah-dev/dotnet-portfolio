@@ -8,6 +8,8 @@ import LandingPage from "../landing/LandingPage";
 import AdminDashboard from "../../features/admin/AdminDashboard";
 import RequireAdminRole from "./RequireAdminRole";
 import RequireAuth from "./RequireAuth";
+import AllBlogs from "../../features/blogs/AllBlogs";
+import BlogDetails from "../../features/blogs/BlogDetails";
 
 
 export const routes = createBrowserRouter([
@@ -17,6 +19,8 @@ export const routes = createBrowserRouter([
     errorElement: <ErrorPage />,
     children: [
       { index: true, element: <LandingPage /> },
+      { path: "blogs", element: <AllBlogs /> },
+      { path: "blog/:slug", element: <BlogDetails /> },
       { path: "login", element: <RequestLoginForm /> },
       { path: "contact", element: <CreateContact /> },
       { path: "admin", element: <AdminDashboard /> },
@@ -25,9 +29,7 @@ export const routes = createBrowserRouter([
         children: [
           {
             element: <RequireAdminRole />,
-            children: [
-              { path: "admin", element: <AdminDashboard /> },
-            ],
+            children: [{ path: "admin", element: <AdminDashboard /> }],
           },
         ],
       },
