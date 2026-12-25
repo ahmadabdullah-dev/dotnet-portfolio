@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using CloudinaryDotNet;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 
@@ -74,7 +75,7 @@ public static class DependencyInjection
                           .AllowCredentials();
                 });
         });
-
+        services.Configure<CloudinaryConfigurations>(configuration.GetSection("CloudinaryConfigurations"));
         services.Configure<EmailConfiguration>(configuration.GetSection("EmailConfiguration"));
         services.Configure<AdminConfiguration>(configuration.GetSection("Seed:Admin"));
         services.Configure<ReceiverConfiguration>(configuration.GetSection("ReceiverConfiguration"));
@@ -85,6 +86,7 @@ public static class DependencyInjection
         services.AddScoped<IContactRepository, ContactRepository>();
         services.AddScoped<ISystemRepository, SystemRepository>();
         services.AddScoped<ISystemService, SystemService>();
+        services.AddScoped<IFileService, FileService>();
 
         services.AddDataProtection();
 
