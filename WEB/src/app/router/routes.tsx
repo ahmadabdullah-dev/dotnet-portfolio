@@ -23,7 +23,6 @@ export const routes = createBrowserRouter([
       { path: "blog/:slug", element: <BlogDetails /> },
       { path: "login", element: <RequestLoginForm /> },
       { path: "contact", element: <CreateContact /> },
-      { path: "admin", element: <AdminDashboard /> },
       {
         element: <RequireAuth />,
         children: [
